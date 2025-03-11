@@ -13,10 +13,6 @@ LLMImageIndexer processes images using a combination of local file system operat
    - Extracted fields include those containing descriptions or captions, keywords.
    - Metadata is also checked to see if it contains a unique file identifier and status marked indicating previous processing with the indexing tool.
 
-## Database Management
-
-As of the March 2025 update, this tool no longer uses a database to track file processing. File processing status is now contained inside the individual file metadata in order to more easily allow file movement and name changes. There is a new option which will infer the file status from the presence of existing metadata and update the files with the new status marker if needed.
-
 ## Image Preprocessing
 
    - Image preprocessing and encoding takes place in the [KoboldAPI-Python library](https://github.com/jabberjabberjabber/koboldapi-python).
