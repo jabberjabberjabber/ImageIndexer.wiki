@@ -3,28 +3,28 @@
 LLMImageIndexer processes images using a combination of local file system operations, image metadata handling, and AI-powered analysis. Here's a detailed breakdown of the process:
 
 ## Image Discovery 
-   - The tool recursively scans the specified directory (unless the "no crawl" option is set) for supported image file formats.
-   - Supported formats include JPEG, PNG, GIF, TIFF, BMP, WEBP, HEIF, and various RAW formats (ARW, CR2, DNG, NEF, ORF, PEF, RAF, RW2, SRW, etc.).
-   - If supported files are found in a directory, they will be added to the queue and the number of files added are displayed in the GUI.
+   - The tool recursively scans the specified directory (unless the "no crawl" option is set) for supported image file formats
+   - Supported formats include JPEG, PNG, GIF, TIFF, BMP, WEBP, HEIF, and various RAW formats (ARW, CR2, DNG, NEF, ORF, PEF, RAF, RW2, SRW, etc.)
+   - If supported files are found in a directory, they will be added to the queue and the number of files added are displayed in the GUI
    
 ## Metadata Extraction
 
-   - ExifTool is used to verify and extract metadata from each image file.
-   - Extracted fields include those containing descriptions or captions, keywords.
-   - Metadata is also checked to see if it contains a unique file identifier and status marked indicating previous processing with the indexing tool.
+   - ExifTool is used to verify and extract metadata from each image file
+   - Extracted fields include those containing descriptions or captions, keywords
+   - Metadata is also checked to see if it contains a unique file identifier and status marked indicating previous processing with the indexing tool
 
 ## Image Preprocessing
 
-   - Image preprocessing and encoding takes place in the [KoboldAPI-Python library](https://github.com/jabberjabberjabber/koboldapi-python).
-   - The stored images are not modified. This tool only writes to the image metadata; all processing occurs in memory. 
-   - Images are scaled to fit common patch size multiples using bicubic resizing. 
-   - The images are converted to JPEG at quality 95 using RGB and encoded as base64 strings.
+   - Image preprocessing and encoding takes place in the [KoboldAPI-Python library](https://github.com/jabberjabberjabber/koboldapi-python)
+   - The stored images are not modified. This tool only writes to the image metadata; all processing occurs in memory 
+   - Images are scaled to fit common patch size multiples using bicubic resizing
+   - The images are converted to JPEG at quality 95 using RGB and encoded as base64 strings
 
 ## LLM Querying
    
-   - Communication with the LLM is handled by the [KoboldAPI-Python library](https://github.com/jabberjabberjabber/koboldapi-python) via the KoboldCPP API (default: http://localhost:5001).
-   - It determines the instruction prompt template to use by asking for the running model and parsing out the name.
-   - It sends a POST request to the /api/v1/generate endpoint with the base64-encoded image as a single item in a list along with an instruction prompt.
+   - Communication with the LLM is handled by the [KoboldAPI-Python library](https://github.com/jabberjabberjabber/koboldapi-python) via the KoboldCPP API (default: http://localhost:5001)
+   - It determines the instruction prompt template to use by asking for the running model and parsing out the name
+   - It sends a POST request to the /api/v1/generate endpoint with the base64-encoded image as a single item in a list along with an instruction prompt
    - If a detailed caption is requested it sends two queries for each image, one for a caption and one for keywords
    - If a short caption is requested it sends one query for a caption and keywords
 
