@@ -83,26 +83,10 @@ The GUI provides real-time updates on processing status, including:
    
 ## Settings
 
-   - **API URL**: The address for the KoboldCpp API server
-   - **Password**: Only needed if you set a password via KoboldCpp, used to access the API
-   - **System Instruction**: This will be whatever the model is trained to use. Best not to mess with it unless you know what you are doing
-   - **Caption Instruction**: Tells the model how to create a detailed caption. Set to whatever you like, but the default works fine
-   - **Generate detailed caption**: Will use a generation to create a caption, and another generation to create keywords. You end up with a much more detailed caption at the expense of twice the compute time. Usually not worth it
-   - **Generate short caption**: the default. Caption is generated along with keywords
-   - **No caption**: Use this only if you don't want to overwrite an existing caption. It does not save any compute time
-   - **Don't crawl subdirectories**: Will only look for images in the directory you specify, and will not go into any others inside it
-   - **Reprocess all files again**: Regardless of previous processing status, reprocess all images. This is useful if you want to add more keywords with a second processing step by using it along with the "Add to existing keywords" option. Best results in a different model is used for each processing
-   - Reprocess failed files: does what it says
-   - **If file has UUID, mark status**: This will look for a UUID in the file which was set by the tool. If it finds one, it will see if there are keywords in the metadata and if so mark the file status as 'success'. This allows you to run it on files previously process by and older version that used a database for marking status without having to reprocess every file again. Once the file has the status set it will be just like any other file processed by the new version of the tool
-   - **No file checking**: This will skip the file verification step. Only use this if you are having a problem with valid files being skipped. It may cause the indexer to freeze if files with errors are encountered
-   - **Pretend mode / Dry run**: Let's you see what output you would get from the LLM without actually writing to any files
-   - **Quick fail**: If any kind of error occurs parsing the data from the LLM, don't bother retrying it and mark the file failed and move on. Use this if you are in a hurry
-   - **Add new keywords to existing keywords**: Will append the generated keywords to any existing keywords. If this isn't checked and there are keywords in the field that exiftool writes the new keywords to, they will be overwritten
-   - **Add new caption to existing caption with <caption>**: If a caption is generated and a caption already exists in the field exiftool writes the caption to, it will wrap the generated caption with <generated> and </generated> and append it to the end of the existing one  
+**Press help button in Settings.**
 
 ## Notes
    - The current prompt has been extensively tested for effectiveness but any custom prompt can be entered into the prompt field if desired
-   - Custom prompts are not saved between between sessions 
    - The tool will write to **MWG:Keywords**, **MWG:Description**, **XMP:Identifier** and **XMP:Status*. For information about metadata tags, see the exiftool documentation
    - This tool is meant to do one thing, and to do it well. Do not expect it to do anything but generate keywords and a caption for a directory of image files
    - That said, ideas for features or fixes will be considered
