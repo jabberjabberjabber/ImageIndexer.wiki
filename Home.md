@@ -17,7 +17,7 @@ LLMImageIndexer processes images using a combination of local file system operat
 
    - Image preprocessing and encoding takes place in the [KoboldAPI-Python library](https://github.com/jabberjabberjabber/koboldapi-python).
    - The stored images are not modified. This tool only writes to the image metadata; all processing occurs in memory. 
-   - Images are scaled a maximum dimension of 560 pixels at common patch size multiples using bicubic resizing. It is almost never beneficial to process images through a visual language model at a larger resolution for the purposes of captioning and keywording.
+   - Images are scaled to fit common patch size multiples using bicubic resizing. 
    - The images are converted to JPEG at quality 95 using RGB and encoded as base64 strings.
 
 ## LLM Querying
